@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: archivetune-personal-audio-library
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: API_TOKEN
+        generateValue: true
+      - key: DATA_DIR
+        value: /data
+      - key: MAX_UPLOAD_MB
+        value: "500"
+    disk:
+      name: audio-library-data
+      mountPath: /data
+      sizeGB: 10
